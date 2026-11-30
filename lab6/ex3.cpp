@@ -4,34 +4,30 @@ int main() {
     int N;
     std::cout << "N: ";
     std::cin >> N;
-
     if (N <= 0) {
         std::cout << "err: размер не подходит" << std::endl;
         return 1;
     }
     double a[N];
-
     std::cout << "Введите действительные числа: ";
-    for (int i = 0; i < N; ++i) {
+    for (int i = 0; i < N; i++) {
         std::cin >> a[i];
     }
-
     int pos = 0;
-for (int i = 0; i < N; ++i) {
+for (int i = 0; i < N; i++) {
     if (i % 2 == 0) {
-        double temp = a[i];
-
-        for (int j = pos; j < i; ++j) { 
+        double buf = a[i];
+        for (int j = pos; j < i; j++) { 
             double next = a[j];
-            a[j] = temp;
-            temp = next;
+            a[j] = buf;
+            buf = next;
         }
-            a[i] = temp;
-        ++pos;
+            a[i] = buf;
+        pos++;
     }
 }
     std::cout << "New массив: ";
-    for (int i = 0; i < N; ++i) {
+    for (int i = 0; i < N; i++) {
         std::cout << a[i] << " ";
     }
     std::cout << std::endl;

@@ -11,7 +11,7 @@ int main() {
     }
     double a[N];
     std::cout << "Введите действительные числа";
-    for (int i = 0; i < N; ++i) {
+    for (int i = 0; i < N; i++) {
         std::cin >> a[i];
     }
     if (N < 2) {
@@ -20,7 +20,7 @@ int main() {
     }
     int max = 0;
     int min = 0;
-    for (int i = 1; i < N; ++i) {
+    for (int i = 1; i < N; i++) {
         if (fabs(a[i]) > fabs(a[max])) {
             max = i;
         }
@@ -39,10 +39,10 @@ int main() {
         std::cout << "нет элементов" << std::endl;
     } else {
         double answ = 1.0;
-        for (int i = left + 1; i < right; ++i) {
+        for (int i = left + 1; i < right; i++) {
             answ *= a[i];
         }
-        std::cout << "[" << a[left] << ";" << a[right] << "]: " << answ << std::endl;
+        std::cout << "Перемножение [" << a[left] << ";" << a[right] << "]: " << answ << std::endl;
     }
     return 0;
 }
