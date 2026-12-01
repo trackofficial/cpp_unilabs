@@ -13,7 +13,7 @@ int main() {
     for (int i = 0; i < N; i++) {
         std::cin >> a[i];
     }
-    int pos = 0;
+    int pos = 0;    
 for (int i = 0; i < N; i++) {
     if (i % 2 == 0) {
         double buf = a[i];

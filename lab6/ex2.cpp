@@ -31,9 +31,8 @@ int main() {
     int left = max;
     int right = min;
     if (left > right) {
-        int buf = left;
-        left = right;
-        right = buf;
+        left = min;
+        right = max;
     }
     if (right - left <= 1) {
         std::cout << "нет элементов" << std::endl;
