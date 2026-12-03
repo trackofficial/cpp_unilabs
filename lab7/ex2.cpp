@@ -1,73 +1,63 @@
 #include <iostream>
+using namespace std;
 
-// Сортировка вставкой
-void insertionSort(double a[], int n) {
-    for (int i = 1; i < n; i++) {
-        double key = a[i];
-        int j = i - 1;
-        while (j >= 0 && a[j] > key) {
-            a[j + 1] = a[j];
-            j--;
-        }
-        a[j + 1] = key;
-    }
-}
-
-int binarySearch(double a[], int n, double x) {
-    int left = 0;
-    int right = n - 1;
-
-    while (left <= right) {
-        int mid = (left + right) / 2;
-
-        double diff = a[mid] - x;
-        if (diff < 0) {
-            diff = -diff;
-        }
-
-        if (diff < 1e-9) {
-            return mid;
-        }
-
-        if (a[mid] < x) {
-            left = mid + 1;
-        } else {
-            right = mid - 1;
-        }
+int binarySearch(double arr[], int count, double key) {
+    int l = 0;
+    int u = count - 1;
+    while (l <= u) {
+        int m = (l + u) / 2;
+        if (arr[m] == key) return m;
+        if (arr[m] < key) l = m + 1;
+        if (arr[m] > key) u = m - 1;
     }
 
     return -1;
 }
-
+void QsortUp(double *A, int l, int r) {
+    if (l >= r) {
+        return;
+    }
+    int i, j;
+    bool m;
+    for (i = l, j = r, m = true; i < j; m ? j-- : i++) {
+        if (A[i] > A[j]) {
+            double temp = A[i];
+            A[i] = A[j];
+            A[j] = temp;
+            m = !m;
+        }
+    }
+    QsortUp(A, l, i - 1);
+    QsortUp(A, i + 1, r);
+}
 int main() {
     int N;
-    std::cout << "Введите N: ";
-    std::cin >> N;
+    cout << "Ввод N: ";
+    cin >> N;
 
     if (N <= 0) {
-        std::cout << "err: размер не подходит" << std::endl;
+        cout << "err: размер не подходит" << endl;
         return 1;
     }
+
     double a[N];
 
-    std::cout << "Введите действительные числа: ";
+    cout << "Введите " << N << " чисел в порядке возрастания: ";
     for (int i = 0; i < N; i++) {
-        std::cin >> a[i];
+        cin >> a[i];
     }
-    insertionSort(a, N);
-    std::cout << "Отсортированный массив: ";
-    for (int i = 0; i < N; i++) {
-        std::cout << a[i] << " ";
-    }
-    std::cout << std::endl;
+    QsortUp(a, 0, N-1);
     double x;
-    std::cout << "Введите число для поиска: ";
-    std::cin >> x;
+    cout << "Введите число для поиска: ";
+    cin >> x;
+
     int index = binarySearch(a, N, x);
+
     if (index != -1) {
-        std::cout << "Найден, индекс = " << index << std::endl;
+        cout << "Массив содержит число " << x << ", индекс = " << index << endl;
     } else {
-        std::cout << "Не найден" << std::endl;
+        cout << "Массив не содержит число " << x << endl;
     }
+
     return 0;
 }
