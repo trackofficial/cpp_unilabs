@@ -13,6 +13,7 @@ int binarySearch(double arr[], int count, double key) {
 
     return -1;
 }
+
 void QsortUp(double *A, int l, int r) {
     if (l >= r) {
         return;
@@ -30,6 +31,7 @@ void QsortUp(double *A, int l, int r) {
     QsortUp(A, l, i - 1);
     QsortUp(A, i + 1, r);
 }
+
 int main() {
     int N;
     cout << "Ввод N: ";
